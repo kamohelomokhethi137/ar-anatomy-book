@@ -47,3 +47,8 @@ desktop.ini
 *.keystore
 # Dev screenshots and debug captures
 /problems/
+# Local working notes (kept out of the public repo)
+/HANDOFF.md
+/PROJECT_STATUS.md
+/docs/PROGRESS.md
+/docs/previews/
