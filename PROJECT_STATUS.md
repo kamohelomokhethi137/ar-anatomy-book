@@ -4,7 +4,8 @@
 **Project root:** `C:\Users\user\OneDrive\Desktop\unity\AR-Anatomy`  
 **Unity project:** `VR\` (Unity 6000.6.7f1, URP 17.6.0, Vuforia 11.4.4)  
 **Status snapshot:** 2026-12-03  
-**Latest verified APK:** `Builds/ARAnatomy.apk` — 2026-12-03 01:06, 79,528,439 bytes, `com.discoverhumanbody.ar`, minSdk 29, targetSdk 36, arm64-v8a, OpenGL ES 3 only.
+**GitHub:** https://github.com/kamohelomokhethi137/ar-anatomy-book (public)  
+**Latest APK:** `Builds/ARAnatomy.apk` — 2026-12-03 07:49, 89,245,055 bytes, `com.discoverhumanbody.ar`, arm64-v8a, minSdk 29, targetSdk 36.
 
 ---
 
@@ -12,23 +13,23 @@
 
 | Area | Status | Notes |
 |---|---|---|
-| Scope | **2 chapters** | Human body chapter retired; digestive + heart only. |
-| Vuforia setup | **Done** | `ARLearningScene` has ARCamera, `ImageTarget_DigestiveSystem`, `ImageTarget_HumanHeart`; `ImageTarget_HumanBody` deleted. |
-| AR runtime | **Done, device-tested** | Preview mode verified on device; on-page tracking needs a printed page. |
-| Models | **Done** | `DigestiveSystem.prefab`, `Heart.prefab`; human body prefab deleted. |
-| UI | **Done, new look** | Warm anatomical palette, screen entrances, drifting cells, pulsing indicators. |
-| Audio | **Done** | 13 Cartesia voiceovers generated offline into `Resources/Audio/VoiceOvers/`. |
-| Quiz / progress | **Done** | 11 organs, 6 questions; progress persistence in PlayerPrefs. |
-| Book | **Done** | `book/Discover-the-Human-Body.pdf`, A4, 4 pages (cover + 2 chapters + notes). |
-| Android build | **Verified once** | 01:06 APK installed on `10HD1G0A26003J8` and checked; rebuild after UI/audio pass pending. |
+| Scope | **3 chapters** | Digestive, Heart, Skeletal — one printed page each. |
+| Vuforia setup | **Done** | Three image targets in `ARLearningScene`: `02_digestive_system`, `03_human_heart`, `04_skeletal_system`. |
+| AR runtime | **Done, device-verified** | Models appear only while the page is tracked. Heart and skeletal pages tracked and rendered on the phone. |
+| Models | **Done** | `DigestiveSystem.prefab` (24 split meshes), `Heart.prefab`, `SkeletalSystem.prefab`; all grab3d CC0. |
+| UI | **Done, device-verified** | Library shows three cards with no overlap; menu reports "0 of 3 chapters". |
+| Audio | **Done** | 18 Cartesia clips: 3 chapter intros + 15 organ narrations. |
+| Quiz / progress | **Done** | 15 organs, 8 questions covering all three systems; progress in PlayerPrefs. |
+| Book | **Done** | `book/Discover-the-Human-Body.pdf`, A4, 5 pages (cover + 3 chapters + printing notes). |
+| Android build | **Done** | 07:49 APK built; install pending because the phone disconnected. |
 
 ---
 
 ## 2. What Has Been Done
 
 ### 2.1 Project / environment
-- Project lives at `...\Desktop\unity\AR-Anatomy\VR` (renamed away from `#`).
-- Unity MCP drives editor work; `adb` targets device `10HD1G0A26003J8` (V2204).
+- Unity project at `...\Desktop\unity\AR-Anatomy\VR`; Unity MCP drives editor work.
+- Device `10HD1G0A26003J8` (V2204, Android 12) used via the Unity SDK adb.
 
 ### 2.2 Vuforia / image targets
 - Database: `Assets/StreamingAssets/Vuforia/VR.dat` + `VR.xml`.
@@ -38,65 +39,66 @@
 |---|---:|---|
 | `02_digestive_system` | 1.0 x 0.663576 | Digestive System (page 1) |
 | `03_human_heart` | 1.0 x 0.664901 | Heart (page 2) |
+| `04_skeletal_system` | — | Skeletal System (page 3) |
 
-- `human` and `04_skeletal_system` exist in the database but are unused; the `human` ImageTarget was removed from the scene.
+- The retired `human` target remains in the database but is not used or in the scene.
 
 ### 2.3 Models
-- `Assets/Art/Models/DigestiveSystem/digestive-system-light.fbx`, split into 24 selectable meshes.
-- `Assets/Art/Models/Heart/human-heart-cutaway-light.fbx`.
-- Prefabs: `Assets/Resources/Models/DigestiveSystem.prefab`, `Heart.prefab` (human body prefab deleted).
-- `ChapterModel` builds bounds from mesh data (`MeshFilter` / `SkinnedMeshRenderer` through `worldToLocalMatrix`), so hotspot anchors sit on the mesh.
-- Hotspot markers use `marker.BaseScale = diameter`; visible at ~5 cm model scale.
+- `Assets/Art/Models/DigestiveSystem/digestive-system-light.fbx` — split into 24 selectable meshes.
+- `Assets/Art/Models/Heart/human-heart-cutaway-light.fbx` — ~400k tris, single mesh.
+- `Assets/Art/Models/SkeletalSystem/human-skeleton-light.fbx` — single mesh, ~1.75 m tall at scale 1.
+- Prefabs in `Assets/Resources/Models/`; scales: digestive 0.5, heart 2.6, skeletal 0.171 (all land near 0.3 m on the page).
+- Hotspot anchors are stored as 0..1 fractions of model bounds, so they survive FBX rotation and uniform scale.
 
 ### 2.4 UI / UX
-- Palette (`UITheme`): ink `0B0908`, bone text `F5EDE1`, arterial accent `E2543F`, sage success `8FBF9F`, amber warning `E3B269`; gradient top `1B1210`.
-- Token used for text on accent: `UITheme.OnAccent` (`1C0C08`).
-- `UIEntrance` fades/lifts screens and staggers library cards (70 ms apart).
-- `BackdropCells` drifts soft radial cells behind every screen; `PulseUI` breathes the status dot, menu glow and scan icon.
-- AR HUD: status pill + pulsing dot, chapter title/page, SCAN/3D toggle, RESET, organ chip strip, organ sheet with narration toggle.
+- Palette `UITheme`: ink `0B0908`, bone `F5EDE1`, accent `E2543F`, success `8FBF9F`, warning `E3B269`.
+- Library cards: tall rows, colour spine, thumbnail, page chip, status badge, CTA.
+- AR HUD: status pill, chapter title, RESET, organ chip strip, organ sheet, narration toggle.
+- No preview/3D fallback; the "Searching for page" overlay is the only non-tracked state.
 
 ### 2.5 Content / data
-- `Assets/Resources/Data/anatomy_data.json`: **2 chapters**, **11 organs** (digestive 6, heart 5), **6 quiz questions**.
-- Digestive page 1 (accent `E3B269`), heart page 2 (accent `E2543F`).
-- Narration ids match generated clips exactly.
+- `Assets/Resources/Data/anatomy_data.json`: **3 chapters**, **15 organs** (6/5/4), **8 quiz questions** (digestive 3, heart 3, skeletal 2).
+- Quiz shows all 8 questions so every system is covered.
 
 ### 2.6 Audio
-- `tools/generate_voiceovers.py` calls Cartesia `POST /tts/bytes` (`sonic-3.6`, voice `47c38ca4-5f35-497b-b1a3-415245fb35e1`, WAV 44.1 kHz mono).
-- API key is read from `CARTESIA_API_KEY` and was never written to the project.
-- 13 clips in `VR/Assets/Resources/Audio/VoiceOvers/` (2 chapter intros + 11 organ clips), 8.3–11.9 s each.
-- Cartesia streams WAVs with `0xFFFFFFFF` chunk sizes; the generator rewrites the RIFF/data sizes so Unity imports them.
-- `AudioManager` loads `Audio/VoiceOvers/<id>`, ducks music, and falls back to `ProceduralAudio` if a clip is missing.
-- Chapter intro narration plays from `AppShell.OpenChapter`; organ narration from the organ sheet.
+- `tools/generate_voiceovers.py` calls Cartesia (`sonic-3.6`), key supplied via `CARTESIA_API_KEY` and never stored.
+- 18 WAVs in `VR/Assets/Resources/Audio/VoiceOvers/`; `AudioManager` ducks music and falls back to procedural audio.
 
 ### 2.7 Printable book
-- `book/Discover-the-Human-Body.pdf` — A4, 4 pages: cover, digestive, heart, printing notes (503 KB).
-- Illustrations are the same `pic/` JPEGs the Vuforia dataset was built from, printed 170 x 113 mm, uncropped.
-- Rebuild: `python book/build_book.py`; previews render to `book/preview/page1..4.png`.
+- `book/Discover-the-Human-Body.pdf` — A4, 5 pages: cover, digestive, heart, skeletal, printing notes.
+- Illustrations are the same `pic/` images the Vuforia dataset was built from, printed at 170 mm width, uncropped.
+- Rebuild: `python book/build_book.py`; previews render to `book/preview/`.
 
 ### 2.8 Android build
-- Package `com.discoverhumanbody.ar`, product `Discover the Human Body`, Portrait, ARM64 only, minSdk 29 (Vuforia hard requirement), targetSdk 36, OpenGL ES 3 only.
-- `Builds/ARAnatomy.apk` at 01:06 installed and run on the phone: preview model correctly sized with six small hotspots, scan mode shows the search overlay, no crashes in logcat.
-- A newer build including the 2-chapter scope, UI redesign and voiceovers is building as of this snapshot.
+- Package `com.discoverhumanbody.ar`, portrait, ARM64 only, OpenGL ES 3, minSdk 29 (Vuforia requirement).
+- 07:37 build installed and checked on device:
+  - menu shows "0 of 3 chapters explored";
+  - library shows three cards at 300 px height with no overlap;
+  - heart page tracked → heart model anchored on the page;
+  - skeletal page tracked → skeleton model anchored on the page;
+  - quiz runs (6 questions at that point).
+- 07:49 build adds the skeletal thumbnail import fix and the 8-question quiz. Not yet installed — phone disconnected from USB at ~07:52.
+- Building with Gradle can fail on a locked `libc++_shared.so` in the CMake obj dir; deleting that directory and rebuilding clears it.
 
 ---
 
 ## 3. Known Issues / Open Items
 
-1. **On-page tracking not yet observed by me.** Screenshots so far were taken with the phone flat on a desk. Needs the printed book held under the camera.
-2. **Heart mesh is 399,999 tris** — heavy for mobile but runs; decimation still not done.
-3. **Digestive ghost-skin transparency** looks opaque in some renders; not blocking.
-4. **Heart/human-body anchor tuning** was done against the retired human body; heart anchors were re-checked in preview, on-page check pending.
-5. **Audio import settings are Unity defaults** (Vorbis, 44.1 kHz, quality 1). Fine for size, but 22 kHz mono would shrink the APK further.
-6. **Never edit scripts while an Android build runs** — a mid-build recompile cancels the player build (`TaskCanceledException`).
+1. **Latest APK not installed** — phone was unplugged before `adb install`. Reinstall when reconnected.
+2. **Skeletal thumbnail fix unverified on device** — importer changed to Sprite; editor confirmed `Resources.Load<Sprite>` resolves.
+3. **Heart mesh is ~400k tris** — heavy for low-end phones; decimation still not done.
+4. **Digestive ghost-skin transparency** looks opaque in some renders; not blocking.
+5. **Audio import settings are Unity defaults** (Vorbis 44.1 kHz); 22 kHz mono would shrink the APK.
+6. **Never edit scripts while an Android build runs** — a mid-build recompile cancels the player build.
 
 ---
 
 ## 4. Next Steps
 
-1. Install the new APK and verify menu, library (2 cards), AR preview, organ sheet, narration and quiz on device.
-2. Print the 4-page book and confirm on-page tracking for both chapters.
-3. Optional: reduce audio sample rate/quality, decimate heart mesh.
-4. Update the report/assignment notes with honest caveats.
+1. Reconnect the phone and install `Builds/ARAnatomy.apk`.
+2. Confirm the skeletal card thumbnail and an 8-question quiz on device.
+3. Print the 5-page book at 100% and re-check tracking for all three pages in good lighting.
+4. Optional: decimate the heart mesh, lower audio quality, fix CS0618 warnings.
 
 ---
 
@@ -105,8 +107,8 @@
 | Purpose | Path |
 |---|---|
 | This status file | `PROJECT_STATUS.md` |
-| Earlier audit/progress log | `docs/PROGRESS.md` |
-| Preview renders | `docs/previews/` |
+| Session handoff | `HANDOFF.md` |
+| Earlier audit log | `docs/PROGRESS.md` |
 | Book source images | `pic/` |
 | Book generator / PDF | `book/build_book.py`, `book/Discover-the-Human-Body.pdf` |
 | Voiceover generator | `tools/generate_voiceovers.py` |

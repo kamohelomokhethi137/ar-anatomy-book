@@ -1,112 +1,98 @@
 # AR Anatomy Handoff
 
-## Objective (user request)
-- Restore 3-chapter menu: **Digestive System, Human Heart, Skeletal System**.
-- Models must appear **only when the printed page is scanned/tracked** (no preview/3D fallback).
-- Fix Library layout overlap/clipping.
-- Narration must cover all chapters.
-- Use grab3d models when a model is needed: https://grab3d.com/
-- Verify on device (adb). Use Unity MCP for Unity edits; do not hand-edit Unity YAML/prefabs/scenes.
+## Objective
+- Three-chapter AR anatomy book: **Digestive System, Human Heart, Skeletal System**.
+- Models appear **only while the printed page is tracked** (no preview/3D fallback).
+- Library layout must not overlap or clip.
+- Narration for every chapter and organ.
+- Verify on a real Android device; use Unity MCP for Unity edits.
 
-## Current status
-- **Unity editor**: stopped (not in play mode) after last check.
-- **Device**: connected via Unity SDK adb `C:\Program Files\Unity\Hub\Editor\6000.6.7f1\Editor\Data\PlaybackEngines\AndroidPlayer\SDK\platform-tools\adb.exe` — `10HD1G0A26003J8` (V2204). Note default `adb` in PATH is old v1.0.40 and had daemon mismatch; use Unity SDK adb.
-- **Console**: no compile errors. Only pre-existing CS0618 warnings in `AppShell.cs`, `ARPresenter.cs`, `UIFactory.cs` and MCP websocket noise.
-- **APK on disk**: `Builds/ARAnatomy.apk` 80,507,882 bytes, 2026-12-03 06:08 (old 2-chapter build). **Not rebuilt with current changes.**
-- **Screenshot verification**: adb screenshots were captured to `problems/lib*.png` / `problems/nav2.png`, but this agent environment cannot visually read images; next model should inspect them directly.
+## Current status (2026-12-03 ~08:00)
+- **Unity editor:** closed (no Unity process running). Last editor work was the 07:49 build.
+- **Device:** disconnected from USB. Last seen as `10HD1G0A26003J8` (V2204, Android 12).
+- **APK on disk:** `Builds/ARAnatomy.apk` — 07:49, 89,245,055 bytes. Built successfully after the thumbnail and quiz fixes.
+- **Installed on device:** the 07:37 build (89,229,753 bytes), which passed the on-device checks listed below.
+- **Git:** project committed and pushed to https://github.com/kamohelomokhethi137/ar-anatomy-book (`main`).
+- **Console:** no compile errors, only CS0618 obsolete-API warnings and MCP websocket noise.
 
-## What was done this session
+## Verified on device (07:37 build)
+- Main menu: badge reads **"0 of 3 chapters explored"**; three buttons render correctly.
+- Library: three cards (Digestive, Heart, Skeletal) stack at 300 px height with no overlap or clipping.
+- Heart page: printed page tracked → **"PAGE TRACKED"**, heart model anchored on the page, organ chips visible.
+- Skeletal page: tracked → skeleton model anchored on the page.
+- Scan-only behaviour works: before tracking the model is hidden and the "Point the camera at the page" card is shown.
 
-### Data/content
-- `VR/Assets/Resources/Data/anatomy_data.json`: added `skeletal` chapter (page 3, `04_skeletal_system`, `Models/SkeletalSystem`, scale `0.171`, yaw 0, pitch 0, accent `D9CBB4`, 4 organs: skull/ribcage/spine/pelvis with anchors). Chapters now: digestive, heart, skeletal.
-- Quiz still has **6 questions, only digestive/heart** — skeletal quiz questions not added yet.
-- `VR/Assets/Resources/UI/chapter_skeletal.png`: created from `pic/04_Skeletal_System.jpg` (center-cropped/resized 640x640).
-- `VR/Assets/Resources/Models/SkeletalSystem.prefab`: created from imported FBX.
-- Skeletal model downloaded from grab3d (CC0): https://grab3d.com/models/anatomy/human-skeleton/ light FBX (`human-skeleton-light.fbx`, ~25.8 MB) saved at `VR/Assets/Art/Models/SkeletalSystem/human-skeleton-light.fbx`. Imported via Unity MCP refresh; renderers=1, bounds size ~(1.05,1.75,0.28), FBX has root rotation 270° on import (normal for FBX). Model scale 0.171 chosen to fit ~0.30m target height.
+## Changes made in the final pass (in the 07:49 APK, not yet device-checked)
+1. `VR/Assets/Resources/UI/chapter_skeletal.png` import fixed to **Sprite (Single)**; it previously imported as Default, so `Resources.Load<Sprite>` failed and the library showed a "03" placeholder.
+2. `QuizScreen` now uses all **8** questions (`QuestionCount = 8`), guaranteeing skeletal coverage.
+3. `MainMenuScreen` initial progress label changed from "0 of 2" to "0 of 3 chapters explored".
 
-### Voiceover/narration
-- Generated 5 Cartesia clips into `VR/Assets/Resources/Audio/VoiceOvers/`: `chapter_skeletal.wav`, `skeletal_skull.wav`, `skeletal_ribcage.wav`, `skeletal_spine.wav`, `skeletal_pelvis.wav`.
-- `tools/generate_voiceovers.py`: added skeletal clip definitions. Key was read from env for generation; **do not persist API keys**.
-- Narration wiring already exists: `AppShell.OpenChapter` plays `chapter.narration`; `ARScreen`/organ sheet plays organ narration. Skeletal chapter has narration ids set, so it should work once assets/build are in.
-
-### Scan-only behavior (preview removed)
-- `VR/Assets/Scripts/AR/ARPresenter.cs`: removed `IsPreviewing`, `_preview`, `_previewRoot`, `PlacePreview`, `SetPreview`, preview args/branches. `ShowChapter(ChapterData chapter)` now always hides model until tracking; `ResolveParent` returns target anchor or null; `Update` always calls `UpdateTracking`.
-- `VR/Assets/Scripts/UI/Screens/ARScreen.cs`: removed 3D/SCAN preview button, preview label/state, "Preview in 3D instead" button, preview status branch. Search overlay opens whenever not tracking; closes on tracking.
-- `VR/Assets/Scripts/Core/AppShell.cs`: `OpenChapter(string chapterId)` no preview arg; `RetryLastChapter` calls without preview.
-
-### Library/layout fixes attempted
-- `VR/Assets/Scripts/UI/UIEntrance.cs`: added `yield return null` before capturing `_target` anchoredPosition. Reason: entrance was capturing before layout group placed items, causing cards to animate/pile at content origin (suspected cause of clipped/overlapping library cards).
-- `VR/Assets/Scripts/UI/Screens/LibraryScreen.cs`: removed per-card `UIEntrance` stagger (kept card build). This avoids layout fighting during scroll/content sizing; simpler and safer.
-- **Not visually verified on device after fix** (image input limitation in this environment). Need device screenshot check.
-
-### Settings/progress
-- `VR/Assets/Scripts/Core/AppSettings.cs`: `ResetProgress` ids now include `skeletal`.
-
-### Unity scene (via Unity MCP execute_code)
-- Added `ImageTarget_SkeletalSystem` by duplicating heart target in active scene, set `mTrackableName` to `04_skeletal_system` via reflection on `ObserverBehaviour` base field, removed `ImageTargetPreview` component. Scene saved. Targets now: `04_skeletal_system, 03_human_heart, 02_digestive_system`.
-- **Do not hand-edit scene YAML.** If target needs adjustment, use Unity MCP/Vuforia API carefully (`TargetName` is read-only; `mTrackableName` field was set by reflection in editor script).
+## Earlier session work (already in both builds)
+- `anatomy_data.json`: three chapters and 8 questions; skeletal chapter uses `04_skeletal_system`, `Models/SkeletalSystem`, scale 0.171, yaw 0.
+- `VR/Assets/Resources/Models/SkeletalSystem.prefab` created from the grab3d FBX; 18 voiceovers including 5 skeletal clips.
+- Preview mode removed from `ARPresenter` and `ARScreen`; `OpenChapter` no longer takes a preview flag.
+- `UIEntrance` waits one frame before capturing its target position; library card stagger removed to stop layout fights.
+- `AppSettings.ResetProgress` includes `skeletal`.
+- `ImageTarget_SkeletalSystem` added to the scene via Unity MCP (duplicate of the heart target, `mTrackableName` set to `04_skeletal_system`).
+- Book regenerated to 5 pages with a "Three systems…" cover and a skeletal chapter page.
 
 ## Known issues / risks
-1. **Library layout may still be broken on device** — fix was applied but not visually confirmed. Inspect `problems/lib5.png`/`lib6.png` or take fresh screenshots.
-2. **Book is still 2-chapter** (`book/build_book.py`/PDF). User asked for 3-chapter menu; book should be regenerated with skeletal page and cover text updated ("Three systems...").
-3. **Quiz has no skeletal questions**; add 2+ skeletal questions to `anatomy_data.json`.
-4. **Skeletal model scale/orientation not validated on device/page**. Scale 0.171 computed from bounds; grab3d FBX root has 270° import rotation — `ChapterModel` preserves prefab local rotation and applies `modelPitch`; verify it stands upright on target.
-5. **No on-page tracking verified with printed page** for any chapter in this session.
-6. **Old APK installed on device** may be 2-chapter build; rebuild and install.
-7. **CS0618 warnings** remain (FindFirstObjectByType/FindObjectsByType/FindObjectsSortMode obsolete APIs) — non-blocking but easy cleanup.
-8. **MainMenuScreen hardcoded initial label** "0 of 2 chapters explored" in Build; OnShow updates dynamically, minor cosmetic.
-9. **Card layout fix removed stagger animation** — acceptable tradeoff; can re-add after layout is stable with a safer approach (animate CanvasGroup alpha only, not anchoredPosition).
+1. Latest APK is built but **not installed** — phone disconnected.
+2. Skeletal thumbnail and 8-question quiz are unverified on device (editor confirmed the sprite resolves).
+3. Heart mesh ~400,000 triangles — heavy but runs.
+4. On-page tracking quality depends on print scale and lighting; test with the printed book.
+5. Gradle can fail on a locked `libc++_shared.so` in `Gradle/unityLibrary/build/intermediates/cxx/.../obj/arm64-v8a`; delete that folder and rebuild.
+6. `VR/Packages/com.ptc.vuforia.engine-11.4.4.tgz` is **not committed** (138 MB, over GitHub's limit and PTC-licensed). Reinstall Vuforia 11.4.4 to open the project.
+7. CS0618 warnings remain (obsolete `FindFirstObjectByType` / `FindObjectsByType` overloads) — non-blocking.
 
-## Files touched this session (key)
+## TODO / next steps
+- [ ] Reconnect the phone; `adb install -r Builds/ARAnatomy.apk`.
+- [ ] Confirm the skeletal card thumbnail and an 8-question quiz on device.
+- [ ] Print the 5-page book at 100% and re-check tracking for all three pages.
+- [ ] Optional: decimate the heart mesh, lower audio quality, clear CS0618 warnings.
+- [ ] Package the submission (book PDF, APK, Unity project zip) for Google Classroom.
+
+## Files touched
 - `VR/Assets/Resources/Data/anatomy_data.json`
-- `VR/Assets/Resources/UI/chapter_skeletal.png` (new)
-- `VR/Assets/Resources/Models/SkeletalSystem.prefab` (new, Unity-generated)
-- `VR/Assets/Art/Models/SkeletalSystem/human-skeleton-light.fbx` (new download)
-- `VR/Assets/Resources/Audio/VoiceOvers/chapter_skeletal.wav` (new)
-- `VR/Assets/Resources/Audio/VoiceOvers/skeletal_*.wav` (new)
+- `VR/Assets/Resources/UI/chapter_skeletal.png` (+ import settings)
+- `VR/Assets/Resources/Models/SkeletalSystem.prefab`
+- `VR/Assets/Art/Models/SkeletalSystem/human-skeleton-light.fbx`
+- `VR/Assets/Resources/Audio/VoiceOvers/chapter_skeletal.wav`, `skeletal_*.wav`
 - `VR/Assets/Scripts/AR/ARPresenter.cs`
 - `VR/Assets/Scripts/UI/Screens/ARScreen.cs`
 - `VR/Assets/Scripts/UI/Screens/LibraryScreen.cs`
+- `VR/Assets/Scripts/UI/Screens/MainMenuScreen.cs`
+- `VR/Assets/Scripts/UI/Screens/QuizScreen.cs`
 - `VR/Assets/Scripts/UI/UIEntrance.cs`
 - `VR/Assets/Scripts/Core/AppShell.cs`
 - `VR/Assets/Scripts/Core/AppSettings.cs`
+- `book/build_book.py`, `book/Discover-the-Human-Body.pdf`
 - `tools/generate_voiceovers.py`
-- Unity scene saved via MCP (added `ImageTarget_SkeletalSystem`)
-
-## TODO / next steps
-- [ ] **Inspect current device screenshots** (`problems/lib5.png`, `lib6.png`, `nav2.png`) and/or take fresh adb screenshots; confirm Library shows 3 cards without overlap/clipping.
-- [ ] **If Library still broken**: debug layout. Suspects: `UIFactory.Card` holder sizing with `UIFactory.Size(card.transform.parent, height:300f)` inside `VerticalLayoutGroup` on scroll content + `ContentSizeFitter`; `Stretch` on body inside card; `UIEntrance` on screen root may still move whole screen. Consider removing `UIEntrance` from `AppScreen.Create` or making it alpha-only; or ensure layout rebuild before entrance captures.
-- [ ] **Add skeletal quiz questions** to `anatomy_data.json` (2+ questions, chapterId `skeletal`).
-- [ ] **Rebuild book** in `book/build_book.py`: add skeletal page (page 3 in PDF?), update cover to "Three systems", regenerate `book/Discover-the-Human-Body.pdf` and previews. Keep Vuforia target names/sizes unchanged.
-- [ ] **Validate skeletal model on target**: scale/orientation/anchor positions. Adjust `modelScale/modelYaw/modelPitch` and organ anchors in JSON as needed; keep FBX rotation conventions.
-- [ ] **Build APK** via Unity MCP `manage_build` (do not edit scripts during build). Output `Builds/ARAnatomy.apk`.
-- [ ] **Install and verify on device**: `adb install -r Builds/ARAnatomy.apk`; check menu shows 3 chapters, Library layout OK, AR screen has no preview mode and shows model only on tracked page, organ sheet/narration work for digestive/heart/skeletal, quiz includes skeletal.
-- [ ] **Verify on-page tracking with printed page** (user has book/PDF). At minimum confirm image targets are detected; logcat for Vuforia/Unity errors.
-- [ ] **Update `PROJECT_STATUS.md`** after verification.
-- [ ] Optional cleanup: fix CS0618 obsolete API warnings; remove unused preview-era code/comments.
 
 ## Useful commands
 ```powershell
-# Unity SDK adb (preferred)
+# Unity SDK adb (preferred; PATH adb is old v1.0.40)
 $adb="C:\Program Files\Unity\Hub\Editor\6000.6.7f1\Editor\Data\PlaybackEngines\AndroidPlayer\SDK\platform-tools\adb.exe"
 & $adb devices
 & $adb install -r "C:\Users\user\OneDrive\Desktop\unity\AR-Anatomy\Builds\ARAnatomy.apk"
-& $adb shell screencap -p /sdcard/s.png; & $adb pull /sdcard/s.png C:\Users\user\OneDrive\Desktop\unity\AR-Anatomy\problems\s.png
+& $adb shell screencap -p /sdcard/s.png
+& $adb pull /sdcard/s.png C:\Users\user\OneDrive\Desktop\unity\AR-Anatomy\problems\s.png
 
-# Generate missing voiceovers (env key required; do not commit key)
+# Rebuild book
+python book/build_book.py
+
+# Regenerate narration (key from env; never commit it)
 $env:CARTESIA_API_KEY="..."
 python tools/generate_voiceovers.py chapter_skeletal skeletal_skull skeletal_ribcage skeletal_spine skeletal_pelvis
 
 # Validate anatomy JSON
-python -c "import json; d=json.load(open('VR/Assets/Resources/Data/anatomy_data.json',encoding='utf-8-sig')); print([(c['id'],c['pageNumber'],len(c['organs'])) for c in d['chapters']])"
+python -c "import json; d=json.load(open('VR/Assets/Resources/Data/anatomy_data.json',encoding='utf-8-sig')); print([(c['id'],c['pageNumber'],len(c['organs'])) for c in d['chapters']], len(d['quiz']))"
 ```
 
-## Important constraints/reminders
-- Vuforia target names from `VR/Assets/StreamingAssets/Vuforia/VR.xml`: `human`, `02_digestive_system`, `03_human_heart`, `04_skeletal_system` — never invent names.
+## Constraints / reminders
+- Vuforia target names from `VR/Assets/StreamingAssets/Vuforia/VR.xml`: `02_digestive_system`, `03_human_heart`, `04_skeletal_system` (and unused `human`) — never invent names.
 - Unity MCP for Unity edits; no hand-editing Unity YAML/prefab/scene internals.
 - Input System only (`UnityEngine.InputSystem`), not legacy `Input`.
 - Preserve FBX root rotations; apply visual rotation on `ModelRoot`.
-- Do not recreate working Vuforia config/database.
-- No voiceover API key in APK/repo.
-- Do not edit scripts under `VR/Assets` while Unity build is running.
-- This agent cannot visually read PNG screenshots in-tool; inspect captured files manually or use a model with image input.
+- Do not edit scripts under `VR/Assets` while a Unity player build is running.
+- The original nested `VR/.git` (private repo `VR-2026-12-02_18-07-18`) was moved to `C:\Users\user\OneDrive\Desktop\unity\AR-Anatomy-VR-git-backup` so the whole project could live in one repository.
