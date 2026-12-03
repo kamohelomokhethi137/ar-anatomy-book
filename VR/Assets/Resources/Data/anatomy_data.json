@@ -1,0 +1,390 @@
+{
+  "chapters": [
+    {
+      "id": "digestive",
+      "title": "Digestive System",
+      "subtitle": "Page 1 • Organs of digestion",
+      "description": "Seven real organ meshes you can tap individually, from the oesophagus down to the large intestine.",
+      "imageTargetName": "02_digestive_system",
+      "narration": "chapter_digestive",
+      "pageNumber": 1,
+      "modelPath": "Models/DigestiveSystem",
+      "modelScale": 0.5,
+      "modelYaw": 180.0,
+      "modelPitch": 0.0,
+      "accent": "E3B269",
+      "organs": [
+        {
+          "id": "esophagus",
+          "displayName": "Oesophagus",
+          "description": "A muscular tube about 25 cm long that carries swallowed food from the throat to the stomach.",
+          "function": "Squeezes food downward in waves called peristalsis, so you can swallow even lying down.",
+          "fact": "Gravity is not required. The oesophagus moves food with muscle alone, which is why astronauts can eat in space.",
+          "narration": "digestive_esophagus",
+          "matchHint": "esophagus",
+          "partIndex": 7,
+          "anchor": {
+            "x": -0.024,
+            "y": 0.65,
+            "z": 0.023
+          },
+          "showMarker": true
+        },
+        {
+          "id": "stomach",
+          "displayName": "Stomach",
+          "description": "A J-shaped muscular bag that churns food with acid and enzymes into a soupy mixture called chyme.",
+          "function": "Stores a meal for hours, kills swallowed bacteria with acid, and starts digesting protein.",
+          "fact": "Stomach acid is strong enough to dissolve metal, so the lining renews itself every few days.",
+          "narration": "digestive_stomach",
+          "matchHint": "stomach",
+          "partIndex": 3,
+          "anchor": {
+            "x": -0.035,
+            "y": 0.516,
+            "z": 0.046
+          },
+          "showMarker": true
+        },
+        {
+          "id": "liver",
+          "displayName": "Liver",
+          "description": "The largest internal organ, sitting under the right ribs. It processes everything absorbed from the gut before it reaches the rest of the body.",
+          "function": "Filters toxins, stores sugar as glycogen, makes bile and produces many of the proteins in your blood.",
+          "fact": "The liver is the only human organ that can regrow lost tissue; a small piece can grow back to full size.",
+          "narration": "digestive_liver",
+          "matchHint": "liver",
+          "partIndex": 4,
+          "anchor": {
+            "x": 0.02,
+            "y": 0.55,
+            "z": 0.05
+          },
+          "showMarker": true
+        },
+        {
+          "id": "gallbladder",
+          "displayName": "Gallbladder",
+          "description": "A small green sac tucked under the liver that stores bile until a fatty meal arrives.",
+          "function": "Releases stored bile into the small intestine to break fat into droplets that enzymes can attack.",
+          "fact": "You can live without a gallbladder; bile simply drips continuously into the intestine instead of being stored.",
+          "narration": "digestive_gallbladder",
+          "matchHint": "gallbladder",
+          "partIndex": 9,
+          "anchor": {
+            "x": 0.046,
+            "y": 0.508,
+            "z": 0.091
+          },
+          "showMarker": true
+        },
+        {
+          "id": "small_intestine",
+          "displayName": "Small intestine",
+          "description": "A folded tube about 6 metres long where most digestion finishes and nutrients are absorbed.",
+          "function": "Breaks down fats, proteins and carbohydrates, then passes the nutrients into the bloodstream.",
+          "fact": "Its inner wall is covered in finger-like villi that give it the surface area of a studio apartment.",
+          "narration": "digestive_small_intestine",
+          "matchHint": "small_intestine",
+          "partIndex": 0,
+          "anchor": {
+            "x": 0.008,
+            "y": 0.351,
+            "z": 0.052
+          },
+          "showMarker": true
+        },
+        {
+          "id": "large_intestine",
+          "displayName": "Large intestine",
+          "description": "The wide frame of colon that surrounds the small intestine and finishes the journey.",
+          "function": "Absorbs water and salts back into the body and turns what remains into waste.",
+          "fact": "The large intestine is only about 1.5 metres long, but it hosts most of your gut bacteria.",
+          "narration": "digestive_large_intestine",
+          "matchHint": "large_intestine",
+          "partIndex": 1,
+          "anchor": {
+            "x": -0.001,
+            "y": 0.301,
+            "z": 0.058
+          },
+          "showMarker": true
+        }
+      ]
+    },
+    {
+      "id": "heart",
+      "title": "The Human Heart",
+      "subtitle": "Page 2 • Cutaway view",
+      "description": "A detailed cutaway heart. Tap the great vessels, atria and ventricles to trace the path of blood.",
+      "imageTargetName": "03_human_heart",
+      "narration": "chapter_heart",
+      "pageNumber": 2,
+      "modelPath": "Models/Heart",
+      "modelScale": 2.6,
+      "modelYaw": 180.0,
+      "modelPitch": 0.0,
+      "accent": "E2543F",
+      "organs": [
+        {
+          "id": "aorta",
+          "displayName": "Aorta",
+          "description": "The largest artery in the body, arching out of the left ventricle and carrying oxygen-rich blood to every organ.",
+          "function": "Delivers freshly oxygenated blood from the heart to the systemic circulation.",
+          "fact": "The aorta is about 2.5 cm wide, roughly the diameter of a garden hose.",
+          "narration": "heart_aorta",
+          "matchHint": "aorta",
+          "partIndex": -1,
+          "anchor": {
+            "x": 0.47,
+            "y": 0.88,
+            "z": 0.5
+          },
+          "showMarker": true
+        },
+        {
+          "id": "pulmonary_trunk",
+          "displayName": "Pulmonary trunk",
+          "description": "The vessel that leaves the right ventricle and splits into two pulmonary arteries heading for the lungs.",
+          "function": "Carries oxygen-poor blood away from the heart to be re-oxygenated in the lungs.",
+          "fact": "It is the only artery in the body that carries deoxygenated blood.",
+          "narration": "heart_pulmonary_trunk",
+          "matchHint": "pulmonary",
+          "partIndex": -1,
+          "anchor": {
+            "x": 0.62,
+            "y": 0.72,
+            "z": 0.5
+          },
+          "showMarker": true
+        },
+        {
+          "id": "right_atrium",
+          "displayName": "Right atrium",
+          "description": "The upper right chamber that collects oxygen-poor blood returning from the body through the vena cava.",
+          "function": "Receives returning blood and pushes it into the right ventricle.",
+          "fact": "It holds only about 50 ml of blood at a time, yet moves your entire blood volume every few minutes.",
+          "narration": "heart_right_atrium",
+          "matchHint": "atrium",
+          "partIndex": -1,
+          "anchor": {
+            "x": 0.72,
+            "y": 0.45,
+            "z": 0.45
+          },
+          "showMarker": true
+        },
+        {
+          "id": "left_ventricle",
+          "displayName": "Left ventricle",
+          "description": "The thick-walled lower left chamber that drives blood into the aorta and around the whole body.",
+          "function": "Generates the pressure you feel as a pulse, pumping blood through the systemic circulation.",
+          "fact": "Its muscle wall is about three times thicker than the right ventricle, because the body is a much longer trip than the lungs.",
+          "narration": "heart_left_ventricle",
+          "matchHint": "ventricle",
+          "partIndex": -1,
+          "anchor": {
+            "x": 0.35,
+            "y": 0.3,
+            "z": 0.55
+          },
+          "showMarker": true
+        },
+        {
+          "id": "apex",
+          "displayName": "Apex",
+          "description": "The pointed tip of the heart, angled down and to the left, formed mostly by the left ventricle.",
+          "function": "Marks where the strongest contraction happens; doctors listen here for the heartbeat.",
+          "fact": "The apex is why you feel your heartbeat on the left side of your chest, even though the heart sits almost centrally.",
+          "narration": "heart_apex",
+          "matchHint": "apex",
+          "partIndex": -1,
+          "anchor": {
+            "x": 0.47,
+            "y": 0.05,
+            "z": 0.5
+          },
+          "showMarker": true
+        }
+      ]
+    },
+    {
+      "id": "skeletal",
+      "title": "The Skeletal System",
+      "subtitle": "Page 3 • Bone study",
+      "description": "A full standing skeleton. Tap the skull, ribcage, spine and pelvis to see what each one protects.",
+      "imageTargetName": "04_skeletal_system",
+      "narration": "chapter_skeletal",
+      "pageNumber": 3,
+      "modelPath": "Models/SkeletalSystem",
+      "modelScale": 0.171,
+      "modelYaw": 0.0,
+      "modelPitch": 0.0,
+      "accent": "D9CBB4",
+      "organs": [
+        {
+          "id": "skull",
+          "displayName": "Skull",
+          "description": "Twenty-two bones fused into one shell around the brain, with the face built onto the front.",
+          "function": "Protects the brain and anchors the muscles of the face and jaw.",
+          "fact": "The lower jaw is the only skull bone that moves.",
+          "narration": "skeletal_skull",
+          "matchHint": "skull",
+          "partIndex": -1,
+          "anchor": {
+            "x": 0.5,
+            "y": 0.94,
+            "z": 0.5
+          },
+          "showMarker": true
+        },
+        {
+          "id": "ribcage",
+          "displayName": "Ribcage",
+          "description": "Twelve pairs of ribs curving from the spine to the sternum, forming a cage around the chest.",
+          "function": "Shields the heart and lungs while still letting the chest expand.",
+          "fact": "The lowest two pairs are short and unattached at the front.",
+          "narration": "skeletal_ribcage",
+          "matchHint": "rib",
+          "partIndex": -1,
+          "anchor": {
+            "x": 0.5,
+            "y": 0.74,
+            "z": 0.5
+          },
+          "showMarker": true
+        },
+        {
+          "id": "spine",
+          "displayName": "Spine",
+          "description": "Thirty-three vertebrae stacked in an S curve from the skull to the pelvis.",
+          "function": "Carries the body upright, lets it bend, and protects the spinal cord.",
+          "fact": "The spine has four curves; they act like springs when you walk.",
+          "narration": "skeletal_spine",
+          "matchHint": "spine",
+          "partIndex": -1,
+          "anchor": {
+            "x": 0.5,
+            "y": 0.6,
+            "z": 0.5
+          },
+          "showMarker": true
+        },
+        {
+          "id": "pelvis",
+          "displayName": "Pelvis",
+          "description": "A bowl of fused bones joining the spine to the legs.",
+          "function": "Transfers the weight of the upper body into the legs and protects the bladder and gut.",
+          "fact": "The pelvis is wider in women, which changes how the legs angle inward.",
+          "narration": "skeletal_pelvis",
+          "matchHint": "pelvis",
+          "partIndex": -1,
+          "anchor": {
+            "x": 0.5,
+            "y": 0.43,
+            "z": 0.5
+          },
+          "showMarker": true
+        }
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "chapterId": "digestive",
+      "question": "Which organ produces bile to help digest fat?",
+      "options": [
+        "Stomach",
+        "Liver",
+        "Pancreas",
+        "Large intestine"
+      ],
+      "correctIndex": 1,
+      "explanation": "The liver makes bile, and the gallbladder stores it until a fatty meal arrives."
+    },
+    {
+      "chapterId": "heart",
+      "question": "Which chamber pumps oxygen-rich blood into the aorta?",
+      "options": [
+        "Right atrium",
+        "Right ventricle",
+        "Left atrium",
+        "Left ventricle"
+      ],
+      "correctIndex": 3,
+      "explanation": "The left ventricle has the thickest wall because it pushes blood around the entire body."
+    },
+    {
+      "chapterId": "digestive",
+      "question": "Where do most nutrients get absorbed into the blood?",
+      "options": [
+        "Stomach",
+        "Oesophagus",
+        "Small intestine",
+        "Large intestine"
+      ],
+      "correctIndex": 2,
+      "explanation": "The small intestine is around 6 metres long and lined with villi that absorb nutrients."
+    },
+    {
+      "chapterId": "heart",
+      "question": "Which vessel is the only artery carrying deoxygenated blood?",
+      "options": [
+        "Aorta",
+        "Pulmonary artery",
+        "Carotid artery",
+        "Femoral artery"
+      ],
+      "correctIndex": 1,
+      "explanation": "The pulmonary artery carries oxygen-poor blood from the heart to the lungs."
+    },
+    {
+      "chapterId": "digestive",
+      "question": "What does the large intestine mainly absorb?",
+      "options": [
+        "Protein",
+        "Water and salts",
+        "Fat",
+        "Oxygen"
+      ],
+      "correctIndex": 1,
+      "explanation": "The colon reclaims water and salts, turning the remaining waste into stool."
+    },
+    {
+      "chapterId": "heart",
+      "question": "Why is the left ventricle wall so thick?",
+      "options": [
+        "It stores blood",
+        "It must pump blood around the whole body",
+        "It protects the valves",
+        "It holds the pacemaker"
+      ],
+      "correctIndex": 1,
+      "explanation": "The systemic circulation is a much longer, higher-resistance trip than the short loop to the lungs."
+    },
+    {
+      "chapterId": "skeletal",
+      "question": "Which part of the skeleton protects the brain?",
+      "options": [
+        "Skull",
+        "Ribcage",
+        "Pelvis",
+        "Spine"
+      ],
+      "correctIndex": 0,
+      "explanation": "Twenty-two bones fuse into the skull, forming a hard shell around the brain."
+    },
+    {
+      "chapterId": "skeletal",
+      "question": "What does the ribcage mainly protect?",
+      "options": [
+        "The brain",
+        "The heart and lungs",
+        "The bladder",
+        "The spinal cord"
+      ],
+      "correctIndex": 1,
+      "explanation": "The ribs curve around the chest to shield the heart and lungs while still letting the chest expand."
+    }
+  ]
+}

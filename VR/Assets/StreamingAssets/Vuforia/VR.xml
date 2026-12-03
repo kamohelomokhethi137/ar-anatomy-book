@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<QCARConfig>
+  <Tracking>
+    <ImageTarget name="human" size="1.000000 0.663576" />
+    <ImageTarget name="02_digestive_system" size="1.000000 0.663576" />
+    <ImageTarget name="03_human_heart" size="1.000000 0.664901" />
+    <ImageTarget name="04_skeletal_system" size="1.000000 0.664901" />
+  </Tracking>
+</QCARConfig>

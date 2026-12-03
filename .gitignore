@@ -1,0 +1,49 @@
+# Unity generated
+[Ll]ibrary/
+[Tt]emp/
+[Oo]bj/
+[Bb]uild/
+[Bb]uilds/
+[Ll]ogs/
+[Uu]serSettings/
+[Mm]emoryCaptures/
+[Rr]ecordings/
+[Cc]aptures/
+
+# Unity crash / cache
+sysinfo.txt
+*.stackdump
+
+# Asset meta files must be versioned
+!/[Aa]ssets/**/*.meta
+
+# IDE
+.vs/
+.idea/
+*.csproj
+*.sln
+*.suo
+*.user
+*.userprefs
+*.pidb
+*.booproj
+*.svd
+*.pdb
+*.mdb
+*.opendb
+*.VC.db
+
+# OS noise
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Large / third-party / local-only artifacts
+# Vuforia engine tarball (131.9 MB, over GitHub's 100 MB limit; PTC licence)
+/VR/Packages/*.tgz
+# Android output
+*.apk
+*.aab
+*.keystore
+# Dev screenshots and debug captures
+/problems/
