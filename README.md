@@ -1,4 +1,4 @@
-# Discover the Human Body — AR Anatomy Book
+# Discover the Human Body  AR Anatomy Book
 
 An Android augmented-reality anatomy book. Three printed pages are registered as Vuforia image targets; pointing the phone at a page makes a matching 3D model rise off the paper, with tappable organ hotspots, narration and a quiz.
 
